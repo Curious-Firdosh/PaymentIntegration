@@ -6,8 +6,19 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Crown, Zap, Loader2 } from 'lucide-react';
 import React, { useState } from "react";
+import { createCheckOutSession } from '../action/Stripe-Actions';
+import toast from 'react-hot-toast';
 
-const StripeComponent = () => {
+
+type  stripePlan  = {
+    plan?: "PREMIUM" | "FREE";
+}
+
+
+
+const StripeComponent = ({plan}: stripePlan) => {
+
+
   const { data, isPending } = authClient.useSession();
 
   const [isUpgrading, setIsUpgrading] = useState(false);
@@ -19,12 +30,30 @@ const StripeComponent = () => {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   };
 
-  const OnUpgrade = () => {};
+  const OnUpgrade = async () => {
+    try{
+
+      setIsUpgrading(true)
+      const {url} = await createCheckOutSession()
+
+      if(url) {
+        window.location.href = url;
+      }
+    }
+    catch(err){
+      console.log("Erorr While Upgrading To Proo" , err);
+      toast.error("Faild To Start CheckOut")
+      setIsUpgrading(false)
+      
+    }
+  };
+
+
 
   const onProAction = () => {};
 
   const user = data?.user;
-  const isPro = false;
+  const isPro = plan === "PREMIUM"
 
   if (isPending) {
     return (
