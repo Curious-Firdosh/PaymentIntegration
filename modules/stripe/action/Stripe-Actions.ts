@@ -1,10 +1,10 @@
-"use server ";
+"use server";
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { headers } from "next/headers";
 import { stripe } from "../config/stripe";
-import { interval } from "date-fns";
+
 
 export async function createCheckOutSession() {
   try {
@@ -65,7 +65,7 @@ export async function createCheckOutSession() {
               interval: "month",
             },
           },
-          quentity: 1,
+          quantity: 1,
         },
       ],
       mode : "subscription",
