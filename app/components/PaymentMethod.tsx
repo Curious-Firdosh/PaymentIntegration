@@ -1,10 +1,19 @@
 import React from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import StripeComponent from '@/modules/stripe/components/StripeComponent';
-import { authClient } from '@/lib/authclient';
+import { requireAuth } from '@/lib/auth-utils';
+import { getCurentDbUser } from '@/modules/auth/actions';
 
 
-const Payments = () => {
+const Payments = async () => {
+
+ await requireAuth(); //* */ first who ever want to Access the Page .. who have to be Login
+ const user =  await getCurentDbUser();
+
+ 
+
+
+
   return (
     <div className='text-4xl'>
       <Tabs defaultValue="stripe">
@@ -14,7 +23,7 @@ const Payments = () => {
           <TabsTrigger value="razorpay">Razorpay🔵</TabsTrigger>
         </TabsList>
         <TabsContent value="stripe">
-                <StripeComponent/>
+                <StripeComponent plan = {user?.plan}/>
         </TabsContent>
         <TabsContent value="polar">
             <h1>Polar Payment</h1>
