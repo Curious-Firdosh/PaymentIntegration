@@ -69,7 +69,7 @@ export async function createCheckOutSession() {
         },
       ],
       mode : "subscription",
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}?success=true`,
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000/payment'}?success=true`,
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}?canceled=true`,
       metadata : {
         userId : user.id
