@@ -36,9 +36,9 @@ const StripeComponent = ({plan}: stripePlan) => {
       setIsUpgrading(true)
       const {url} = await createCheckOutSession()
 
-      if(url) {
+      if(typeof url === "string"){ 
         window.location.href = url;
-      }
+      } 
     }
     catch(err){
       console.log("Erorr While Upgrading To Proo" , err);
